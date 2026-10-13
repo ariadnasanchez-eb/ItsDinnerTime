@@ -93,3 +93,34 @@ For each tool, briefly explain:
 
 Note: While AI can be a valuable assistant, interviewers will assess your ability to understand the entire codebase, explain key technical choices, and effectively answer technical questions about improvements. We expect candidates to use AI as a supportive tool rather than having it generate the complete solution. AI should supplement your coding process, not replace your critical thinking and hands-on development work.
 </details>
+
+## User stories
+
+### 1. Find recipes with the ingredients I have
+
+**As a** user, **I want** to fill in the ingredients I have at home **so that** I can see which recipes I can make with them.
+
+**Acceptance criteria**
+
+- I can type more than one ingredient before searching.
+- Basic items (like salt and pepper) are considered available.
+- If there is no match, I see a message.
+
+### 2. See the best options first
+
+**As a** user, **I want** the recipes to be ranked with more ingredients matched on top **so that** it is easy to choose what to cook.
+
+**Acceptance criteria**
+
+- Recipes for which I have all ingredients (or most) appear at the beginning.
+- Each result shows how many ingredients I have and lists the ones I am missing.
+
+### 3. Recipe preview
+
+**As a** user, **I want** to open the recipe to know all the ingredients and recipe details (time, steps, …) **so that** I can decide before starting it.
+
+**Acceptance criteria**
+
+- The recipe preview shows basic info such as title, preparation and cook time, and the full ingredient list.
+- It is easy to identify missing ingredients.
+- I can go back to results without retyping the ingredients.
