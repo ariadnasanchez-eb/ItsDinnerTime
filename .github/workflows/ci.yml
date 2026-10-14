@@ -1,9 +1,9 @@
 name: CI
 
+# Automatic runs are disabled: the organization has no GitHub Actions minutes.
+# Run the same checks locally with `bin/ci` before opening a PR.
 on:
-  pull_request:
-  push:
-    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   scan_ruby:
