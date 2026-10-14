@@ -103,7 +103,9 @@ Note: While AI can be a valuable assistant, interviewers will assess your abilit
 **Acceptance criteria**
 
 - I can type more than one ingredient before searching.
-- Basic items (like salt and pepper) are considered available.
+- A short list of pantry staples (salt, black pepper, water, cooking oil) is assumed available and shown on the page.
+- Ingredients match regardless of case or plural (`Eggs` finds `1 egg`).
+- A different product made from an ingredient does not count (`chicken` does not cover `chicken broth`).
 - If there is no match, I see a message.
 
 ### 2. See the best options first
