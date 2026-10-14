@@ -112,7 +112,8 @@ Note: While AI can be a valuable assistant, interviewers will assess your abilit
 
 **Acceptance criteria**
 
-- Recipes for which I have all ingredients (or most) appear at the beginning.
+- Only recipes that use at least one of my ingredients are shown.
+- Recipes with the fewest missing ingredients appear first; ties are broken by rating.
 - Each result shows how many ingredients I have and lists the ones I am missing.
 
 ### 3. Recipe preview
