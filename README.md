@@ -108,16 +108,16 @@ Note: While AI can be a valuable assistant, interviewers will assess your abilit
 
 ### 2. See the best options first
 
-**As a** user, **I want** the recipes to be ranked with more ingredients matched on top **so that** it is easy to choose what to cook.
+**As a** user, **I want** the recipes with the fewest missing ingredients to appear first **so that** it is easy to choose what to cook.
 
 **Acceptance criteria**
 
-- Recipes for which I have all ingredients (or most) appear at the beginning.
+- Recipes with the fewest missing ingredients appear first; ties are broken by rating.
 - Each result shows how many ingredients I have and lists the ones I am missing.
 
 ### 3. Recipe preview
 
-**As a** user, **I want** to open the recipe to know all the ingredients and recipe details (time, steps, …) **so that** I can decide before starting it.
+**As a** user, **I want** to open the recipe to know all the ingredients and recipe details (time, rating, …) **so that** I can decide before starting it.
 
 **Acceptance criteria**
 
