@@ -21,6 +21,10 @@
 
 <p class="note">We assume you have salt, black pepper, water and cooking oil.</p>
 
+<%# While a search runs, loading#start hides the old content and shows this message. %>
+<p class="loading" role="status" hidden data-loading-message>Looking for recipes…</p>
+
+<div data-loading-content>
 <%# First visit: a few ready-made searches so nobody faces an empty page. %>
 <% if @results.nil? %>
   <p class="examples">
@@ -68,3 +72,4 @@
     </ul>
   <% end %>
 <% end %>
+</div>
