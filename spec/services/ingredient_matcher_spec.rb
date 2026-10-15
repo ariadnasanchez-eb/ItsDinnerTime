@@ -53,6 +53,16 @@ RSpec.describe IngredientMatcher do
       expect(described_class.pantry_staple?("olive oil")).to be(true)
     end
 
+    it "is true when a line lists only staples joined by and" do
+      expect(described_class.pantry_staple?("salt and ground black pepper")).to be(true)
+      expect(described_class.pantry_staple?("salt and freshly ground black pepper")).to be(true)
+    end
+
+    it "is false when one part of the line is not a staple" do
+      expect(described_class.pantry_staple?("salt and red bell pepper")).to be(false)
+      expect(described_class.pantry_staple?("garlic and water")).to be(false)
+    end
+
     it "is false when the name only contains a staple" do
       expect(described_class.pantry_staple?("red bell pepper")).to be(false)
       expect(described_class.pantry_staple?("sesame oil")).to be(false)

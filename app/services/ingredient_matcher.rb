@@ -45,10 +45,13 @@ class IngredientMatcher
     end
   end
 
-  # True if the name is exactly one of the pantry staples (ADR 0003).
-  # It is an exact comparison on purpose, never "contains".
+  # True if the name is a pantry staple (ADR 0003).
+  # The comparison is exact on purpose, never "contains". The only flexibility: a line that
+  # lists several staples with "and" counts when EVERY part is a staple, because the dataset
+  # often writes them together: "salt and freshly ground black pepper to taste".
   def self.pantry_staple?(name)
-    PANTRY_STAPLES.include?(name)
+    parts = name.split(/\s+and\s+/).map { |part| part.gsub(/\bfreshly\s+/, "") }
+    parts.all? { |part| PANTRY_STAPLES.include?(part) }
   end
 
   # True if the user has this recipe line: they typed an ingredient it uses, or it is a
