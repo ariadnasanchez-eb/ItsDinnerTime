@@ -36,8 +36,18 @@
             </div>
             <strong class="title"><%= result.recipe.title %></strong>
           <% end %>
+          <% minutes = [ result.recipe.prep_time, result.recipe.cook_time ].compact.sum %>
+          <p class="meta">
+            <% if minutes.positive? %><span>⏱ <%= minutes %> min</span><% end %>
+            <% if result.recipe.ratings %><span>★ <%= result.recipe.ratings %></span><% end %>
+          </p>
           <p class="have">You have <%= result.available_count %> of <%= result.total_lines %> ingredients</p>
           <progress value="<%= result.available_count %>" max="<%= result.total_lines %>"></progress>
+          <ul class="uses">
+            <% result.matched_ingredients.each do |ingredient| %>
+              <li>✓ <%= ingredient %></li>
+            <% end %>
+          </ul>
           <% if result.missing_lines.any? %>
             <p class="missing-list">Missing: <%= result.missing_lines.join("; ") %></p>
           <% end %>

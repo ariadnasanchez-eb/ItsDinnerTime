@@ -31,6 +31,16 @@ RSpec.describe "Recipes", type: :request do
       expect(response.body).not_to include("Ice Water")
     end
 
+    it "shows which of your ingredients each recipe uses, its time and its rating" do
+      create_recipe("Chicken Rice", [ "2 chicken breasts", "1 cup white rice" ])
+
+      get root_path, params: { ingredients: "Chicken, rice" }
+
+      expect(response.body).to include("✓ chicken", "✓ rice")
+      expect(response.body).to include("⏱ 30 min")
+      expect(response.body).to include("★ 4.0")
+    end
+
     it "keeps the search in the links to the recipe pages" do
       recipe = create_recipe("Chicken Rice", [ "2 chicken breasts" ])
 
