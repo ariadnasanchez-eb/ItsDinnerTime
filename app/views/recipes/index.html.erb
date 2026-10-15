@@ -26,13 +26,17 @@
     <ul class="results">
       <% @results.each do |result| %>
         <li class="card">
-          <%= link_to recipe_path(result.recipe, ingredients: @ingredients.join(",")) do %>
-            <% if result.recipe.image_url.present? %>
-              <%= image_tag result.recipe.image_url, alt: "", loading: "lazy", referrerpolicy: "no-referrer" %>
-            <% end %>
-            <strong><%= result.recipe.title %></strong>
+          <%= link_to recipe_path(result.recipe, ingredients: @ingredients.join(",")), class: "card-link" do %>
+            <div class="thumb">
+              <% if result.recipe.image_url.present? %>
+                <%= image_tag result.recipe.image_url, alt: "", loading: "lazy", referrerpolicy: "no-referrer",
+                            data: { controller: "image-fallback", action: "error->image-fallback#hide" } %>
+              <% end %>
+            </div>
+            <strong class="title"><%= result.recipe.title %></strong>
           <% end %>
-          <p>You have <%= result.available_count %> of <%= result.total_lines %> ingredients</p>
+          <p class="have">You have <%= result.available_count %> of <%= result.total_lines %> ingredients</p>
+          <progress value="<%= result.available_count %>" max="<%= result.total_lines %>"></progress>
           <% if result.missing_lines.any? %>
             <p class="missing-list">Missing: <%= result.missing_lines.join("; ") %></p>
           <% end %>
