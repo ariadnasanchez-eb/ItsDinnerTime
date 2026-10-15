@@ -41,6 +41,15 @@ RSpec.describe "Recipes", type: :request do
       expect(response.body).to include("★ 4.0")
     end
 
+    it "suggests example searches on the first visit only" do
+      get root_path
+      expect(response.body).to include("Try:")
+      expect(response.body).to include(root_path(ingredients: "chicken,rice"))
+
+      get root_path, params: { ingredients: "chicken" }
+      expect(response.body).not_to include("Try:")
+    end
+
     it "keeps the search in the links to the recipe pages" do
       recipe = create_recipe("Chicken Rice", [ "2 chicken breasts" ])
 
