@@ -50,4 +50,10 @@ class IngredientMatcher
   def self.pantry_staple?(name)
     PANTRY_STAPLES.include?(name)
   end
+
+  # True if the user has this recipe line: they typed an ingredient it uses, or it is a
+  # pantry staple. Used on the recipe page to mark the lines that are missing.
+  def self.available?(user_ingredients, name)
+    pantry_staple?(name) || user_ingredients.any? { |text| match?(text, name) }
+  end
 end

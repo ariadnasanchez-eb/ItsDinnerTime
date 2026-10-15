@@ -58,4 +58,16 @@ RSpec.describe IngredientMatcher do
       expect(described_class.pantry_staple?("sesame oil")).to be(false)
     end
   end
+
+  describe ".available?" do
+    it "is true when a user ingredient matches or the line is a pantry staple" do
+      expect(described_class.available?([ "chicken" ], "chicken breast")).to be(true)
+      expect(described_class.available?([ "chicken" ], "salt")).to be(true)
+    end
+
+    it "is false otherwise" do
+      expect(described_class.available?([ "chicken" ], "white rice")).to be(false)
+      expect(described_class.available?([], "white rice")).to be(false)
+    end
+  end
 end
