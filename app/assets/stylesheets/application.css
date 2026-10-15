@@ -1,43 +1,62 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+/* Minimal styles: a warm look that reads well on a phone and a laptop. No libraries. */
 
-/* Minimal styles: just enough to read well on a phone and a laptop. */
-body { font-family: system-ui, sans-serif; margin: 0; color: #222; background: #fafaf7; line-height: 1.4; }
-.container { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-h1 { margin-bottom: .25rem; }
-.lead, .note { color: #666; }
-.note { font-size: .9rem; }
-a { color: #b4491f; }
+:root {
+  --bg: #fbf7f2;
+  --card: #ffffff;
+  --text: #2b2118;
+  --muted: #7a6a5c;
+  --line: #eadfd2;
+  --accent: #c2410c;
+  --accent-soft: #fde7d6;
+  --warn: #9a5b00;
+  --warn-soft: #fff0cc;
+  --radius: 14px;
+}
 
-/* Ingredient field with chips */
-.search { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
-.chips-field { flex: 1 1 18rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .4rem .6rem; background: #fff; border: 1px solid #ccc; border-radius: .5rem; }
-.chips-field:focus-within { border-color: #b4491f; }
-.chips-field input { flex: 1 1 8rem; border: 0; outline: 0; font: inherit; padding: .3rem 0; min-width: 8rem; }
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; color: var(--text); background: var(--bg); line-height: 1.5; }
+.container { max-width: 1120px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1.15; margin: 0 0 .4rem; }
+h2 { margin: 2rem 0 .8rem; }
+a { color: var(--accent); }
+.lead { color: var(--muted); font-size: 1.1rem; margin: 0 0 1.4rem; }
+.note { color: var(--muted); font-size: .9rem; margin: .8rem 0 0; }
+
+/* Search form and ingredient chips */
+.search { display: flex; gap: .6rem; flex-wrap: wrap; }
+.chips-field { flex: 1 1 20rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .5rem .8rem; background: var(--card); border: 2px solid var(--line); border-radius: var(--radius); }
+.chips-field:focus-within { border-color: var(--accent); }
+.chips-field input { flex: 1 1 9rem; min-width: 9rem; border: 0; outline: 0; font: inherit; padding: .4rem 0; background: transparent; }
 .chips { display: contents; list-style: none; margin: 0; padding: 0; }
-.chip { display: inline-flex; align-items: center; gap: .25rem; background: #fde8dc; color: #7a2e0e; border-radius: 999px; padding: .15rem .3rem .15rem .7rem; }
-.chip button { border: 0; background: transparent; color: inherit; font-size: 1.1rem; line-height: 1; cursor: pointer; padding: 0 .3rem; }
-button[type=submit] { background: #b4491f; color: #fff; border: 0; border-radius: .5rem; padding: .6rem 1.1rem; font: inherit; cursor: pointer; }
+.chip { display: inline-flex; align-items: center; gap: .2rem; background: var(--accent-soft); color: #7c2d0a; border-radius: 999px; padding: .2rem .4rem .2rem .85rem; font-weight: 500; }
+.chip button { border: 0; background: transparent; color: inherit; font-size: 1.2rem; line-height: 1; cursor: pointer; padding: 0 .35rem; border-radius: 999px; }
+.chip button:hover { background: rgba(0, 0, 0, .1); }
+button[type=submit] { background: var(--accent); color: #fff; border: 0; border-radius: var(--radius); padding: .8rem 1.4rem; font: inherit; font-weight: 600; cursor: pointer; }
+button[type=submit]:hover { filter: brightness(1.1); }
 
-/* Results */
-.results { list-style: none; padding: 0; display: grid; gap: 1rem; }
-.card { background: #fff; border: 1px solid #e5e5df; border-radius: .6rem; padding: .8rem; }
-.card a { text-decoration: none; color: inherit; display: block; }
-.card img { width: 100%; max-height: 14rem; object-fit: cover; border-radius: .4rem; margin-bottom: .5rem; }
-.card p { margin: .3rem 0 0; }
-.missing-list { color: #8a5a00; font-size: .9rem; }
-.empty { background: #fff; border: 1px dashed #ccc; border-radius: .5rem; padding: 1rem; }
+/* Results: one column on a phone, two on a laptop */
+.results { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.2rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.card-link { color: inherit; text-decoration: none; display: block; }
+.card-link:hover .title { color: var(--accent); }
+.thumb { aspect-ratio: 4 / 3; background: var(--accent-soft); } /* a tinted block shows when there is no photo */
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.title { display: block; padding: .8rem 1rem .2rem; font-size: 1.05rem; }
+.have { margin: .2rem 1rem 0; font-weight: 600; font-size: .95rem; }
+progress { display: block; width: calc(100% - 2rem); height: .5rem; margin: .4rem 1rem 0; accent-color: var(--accent); }
+.missing-list { margin: .6rem 1rem 1rem; color: var(--warn); font-size: .85rem; }
+.card .have:last-child { margin-bottom: 1rem; }
+.empty { background: var(--card); border: 2px dashed var(--line); border-radius: var(--radius); padding: 1.2rem; color: var(--muted); }
 
 /* Recipe page */
-.hero { width: 100%; max-height: 22rem; object-fit: cover; border-radius: .6rem; }
-.facts { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; list-style: none; padding: 0; color: #555; }
-.ingredients li.missing { color: #8a5a00; }
-.tag { font-size: .75rem; background: #ffe9b8; border-radius: .3rem; padding: 0 .35rem; margin-left: .3rem; }
+.hero { width: 100%; max-height: 24rem; object-fit: cover; border-radius: var(--radius); display: block; }
+.facts { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1rem 0; }
+.facts li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: .2rem .8rem; font-size: .9rem; color: var(--muted); }
+.ingredients { list-style: none; padding: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.ingredients li { padding: .6rem 1rem; border-bottom: 1px solid var(--line); }
+.ingredients li:last-child { border-bottom: 0; }
+.ingredients li.missing { background: var(--warn-soft); color: var(--warn); }
+.tag { font-size: .75rem; font-weight: 600; background: #ffd98a; border-radius: 6px; padding: .05rem .4rem; margin-left: .4rem; }
+
+/* The recipe page is mostly text: keep it narrower than the results grid so lines stay easy to read. */
+.recipe { max-width: 760px; margin: 0 auto; }
