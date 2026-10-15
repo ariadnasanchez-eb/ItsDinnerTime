@@ -63,3 +63,6 @@ progress { display: block; width: calc(100% - 2rem); height: .5rem; margin: .4re
 
 /* The recipe page is mostly text: keep it narrower than the results grid so lines stay easy to read. */
 .recipe { max-width: 760px; margin: 0 auto; }
+
+/* Quick UX wins */
+button[type=submit]:disabled { opacity: .7; cursor: progress; }
