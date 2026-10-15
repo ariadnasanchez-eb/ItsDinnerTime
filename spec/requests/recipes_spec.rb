@@ -17,6 +17,7 @@ RSpec.describe "Recipes", type: :request do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Find recipes")
       expect(response.body).to include('aria-label="Add ingredient"') # the + button, for phones
+      expect(response.body).to include("Clear all")
       expect(response.body).to include("We assume you have salt, black pepper, water and cooking oil.")
     end
 
