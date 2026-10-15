@@ -42,6 +42,12 @@ RSpec.describe "Recipes", type: :request do
       expect(response.body).to include("★ 4.0")
     end
 
+    it "has a loading message that replaces the old content while searching" do
+      get root_path, params: { ingredients: "chicken" }
+
+      expect(response.body).to include("data-loading-message", "data-loading-content", "Looking for recipes…")
+    end
+
     it "suggests example searches on the first visit only" do
       get root_path
       expect(response.body).to include("Try:")
