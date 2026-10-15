@@ -15,6 +15,8 @@
            data-action="keydown->chips#keydown input->chips#input">
     <%# Only visible with JavaScript (see .chips-ready): adds the typed ingredient, like Enter. %>
     <button type="button" class="add" aria-label="Add ingredient" data-action="chips#add">+</button>
+    <%# Only visible with JavaScript and at least one ingredient: removes them all at once. %>
+    <button type="button" class="clear" hidden data-chips-target="clear" data-action="chips#clear">Clear all</button>
   </div>
   <button type="submit">Find recipes</button>
 <% end %>

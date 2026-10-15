@@ -5,11 +5,12 @@ import { Controller } from "@hotwired/stimulus"
 // - Enter, comma or the + button adds what is typed as a chip. Repeated ingredients are ignored.
 //   (On a phone there is no obvious Enter, hence the + button.)
 // - The × on a chip removes it. Backspace on an empty field removes the last one.
+// - "Clear all" removes every chip (it only shows while there is at least one).
 // - Enter on an empty field, with chips already added, sends the search.
 // - The chips travel in a hidden field as "egg,tomato", the same format the plain field
 //   uses without JavaScript, so the server does not need to know about chips.
 export default class extends Controller {
-  static targets = [ "input", "list" ]
+  static targets = [ "input", "list", "clear" ]
 
   connect() {
     // Start from whatever the server put in the field (a search coming back from the URL).
@@ -61,6 +62,13 @@ export default class extends Controller {
     this.inputTarget.focus()
   }
 
+  // The "Clear all" button.
+  clear() {
+    this.items = []
+    this.#render()
+    this.inputTarget.focus()
+  }
+
   remove(event) {
     this.items.splice(Number(event.params.index), 1)
     this.#render()
@@ -78,6 +86,7 @@ export default class extends Controller {
 
   #render() {
     this.hidden.value = this.items.join(",")
+    this.clearTarget.hidden = this.items.length === 0
     this.listTarget.replaceChildren(...this.items.map((name, index) => this.#chip(name, index)))
   }
 

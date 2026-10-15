@@ -76,3 +76,5 @@ button[type=submit]:disabled { opacity: .7; cursor: progress; }
 /* The + button next to the ingredient field (needs JavaScript, so hidden until it is ready) */
 .chips-field .add { display: none; border: 0; border-radius: 999px; width: 2rem; height: 2rem; background: var(--accent-soft); color: var(--accent); font-size: 1.4rem; line-height: 1; cursor: pointer; }
 .chips-ready .add { display: inline-flex; align-items: center; justify-content: center; }
+.chips-field .clear { border: 0; background: none; color: var(--muted); font: inherit; font-size: .9rem; text-decoration: underline; cursor: pointer; padding: .2rem .3rem; }
+.chips-field .clear:hover { color: var(--accent); }
