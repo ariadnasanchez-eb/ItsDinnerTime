@@ -39,8 +39,11 @@ button[type=submit]:hover { filter: brightness(1.1); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .card-link { color: inherit; text-decoration: none; display: block; }
 .card-link:hover .title { color: var(--accent); }
-.thumb { aspect-ratio: 4 / 3; background: var(--accent-soft); } /* a tinted block shows when there is no photo */
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* The tinted block with a plate shows while the photo loads, when there is none, or when it fails. */
+.thumb { aspect-ratio: 4 / 3; background: var(--accent-soft); position: relative; display: grid; place-items: center; }
+.thumb::before { content: "🍽️"; font-size: 2.6rem; opacity: .5; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+img.broken { display: none; } /* set by image_fallback_controller.js when a photo fails to load */
 .title { display: block; padding: .8rem 1rem .2rem; font-size: 1.05rem; }
 .have { margin: .2rem 1rem 0; font-weight: 600; font-size: .95rem; }
 progress { display: block; width: calc(100% - 2rem); height: .5rem; margin: .4rem 1rem 0; accent-color: var(--accent); }

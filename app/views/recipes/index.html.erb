@@ -29,7 +29,8 @@
           <%= link_to recipe_path(result.recipe, ingredients: @ingredients.join(",")), class: "card-link" do %>
             <div class="thumb">
               <% if result.recipe.image_url.present? %>
-                <%= image_tag result.recipe.image_url, alt: "", loading: "lazy", referrerpolicy: "no-referrer" %>
+                <%= image_tag result.recipe.image_url, alt: "", loading: "lazy", referrerpolicy: "no-referrer",
+                            data: { controller: "image-fallback", action: "error->image-fallback#hide" } %>
               <% end %>
             </div>
             <strong class="title"><%= result.recipe.title %></strong>
