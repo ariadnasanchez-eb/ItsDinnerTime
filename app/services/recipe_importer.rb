@@ -50,7 +50,7 @@ class RecipeImporter
       ratings: data["ratings"],
       category: data["category"].presence,
       author: data["author"].presence,
-      image_url: data["image"].presence
+      image_url: original_image_url(data["image"])
     }
   end
 
@@ -61,5 +61,17 @@ class RecipeImporter
 
       { recipe_id: recipe_id, raw_text: line, name: name }
     end
+  end
+
+  # Most dataset images go through a resizing service that no longer answers (HTTP 400):
+  #   https://imagesvc.meredithcorp.io/v3/mm/image?url=<original image address>
+  # The original address is still alive, so we store that one. Any other URL is kept as is.
+  def original_image_url(image)
+    return if image.blank?
+
+    original = URI.decode_www_form(URI(image).query.to_s).to_h["url"]
+    original.presence || image
+  rescue URI::InvalidURIError
+    image
   end
 end
