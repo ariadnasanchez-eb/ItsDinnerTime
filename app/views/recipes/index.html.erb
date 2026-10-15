@@ -8,11 +8,13 @@
   <div class="chips-field" data-controller="chips">
     <ul class="chips" data-chips-target="list"></ul>
     <input type="text" name="ingredients" value="<%= @ingredients.join(", ") %>"
-           placeholder="Type an ingredient and press Enter"
-           autocomplete="off" autofocus
+           placeholder="Add an ingredient, e.g. chicken"
+           autocomplete="off" autocapitalize="none" enterkeyhint="enter" autofocus
            aria-label="Ingredients you have"
            data-chips-target="input"
            data-action="keydown->chips#keydown input->chips#input">
+    <%# Only visible with JavaScript (see .chips-ready): adds the typed ingredient, like Enter. %>
+    <button type="button" class="add" aria-label="Add ingredient" data-action="chips#add">+</button>
   </div>
   <button type="submit">Find recipes</button>
 <% end %>

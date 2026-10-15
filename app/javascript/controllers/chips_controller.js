@@ -2,8 +2,10 @@ import { Controller } from "@hotwired/stimulus"
 
 // Turns the ingredients text field into a list of "chips" (tags).
 //
-// - Enter or comma adds what is typed as a chip. Repeated ingredients are ignored.
+// - Enter, comma or the + button adds what is typed as a chip. Repeated ingredients are ignored.
+//   (On a phone there is no obvious Enter, hence the + button.)
 // - The × on a chip removes it. Backspace on an empty field removes the last one.
+// - Enter on an empty field, with chips already added, sends the search.
 // - The chips travel in a hidden field as "egg,tomato", the same format the plain field
 //   uses without JavaScript, so the server does not need to know about chips.
 export default class extends Controller {
@@ -25,12 +27,16 @@ export default class extends Controller {
     // If the user presses "Find recipes" with text still in the field, count it too.
     this.element.closest("form").addEventListener("submit", () => this.#addAll(this.inputTarget.value, true))
 
+    this.element.classList.add("chips-ready") // shows the + button, which needs JavaScript
     this.#render()
   }
 
   keydown(event) {
     if (event.key === "Enter") {
-      event.preventDefault() // do not submit the form: Enter only adds a chip
+      // Typing something: Enter only adds a chip. With an empty field it sends the search.
+      if (this.inputTarget.value.trim() === "" && this.items.length > 0) return
+
+      event.preventDefault()
       this.#addAll(this.inputTarget.value, true)
     } else if (event.key === "Backspace" && this.inputTarget.value === "") {
       this.items.pop()
@@ -47,6 +53,12 @@ export default class extends Controller {
     const rest = parts.pop() // what comes after the last comma is still being typed
     this.#addAll(parts.join(","))
     this.inputTarget.value = rest.trimStart()
+  }
+
+  // The + button.
+  add() {
+    this.#addAll(this.inputTarget.value, true)
+    this.inputTarget.focus()
   }
 
   remove(event) {
