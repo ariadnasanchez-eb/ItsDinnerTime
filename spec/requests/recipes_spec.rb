@@ -16,6 +16,7 @@ RSpec.describe "Recipes", type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("Find recipes")
+      expect(response.body).to include('aria-label="Add ingredient"') # the + button, for phones
       expect(response.body).to include("We assume you have salt, black pepper, water and cooking oil.")
     end
 
@@ -29,6 +30,25 @@ RSpec.describe "Recipes", type: :request do
       expect(response.body).to include("You have 2 of 3 ingredients")
       expect(response.body).to include("Missing: 1 onion, diced")
       expect(response.body).not_to include("Ice Water")
+    end
+
+    it "shows which of your ingredients each recipe uses, its time and its rating" do
+      create_recipe("Chicken Rice", [ "2 chicken breasts", "1 cup white rice" ])
+
+      get root_path, params: { ingredients: "Chicken, rice" }
+
+      expect(response.body).to include("✓ chicken", "✓ rice")
+      expect(response.body).to include("⏱ 30 min")
+      expect(response.body).to include("★ 4.0")
+    end
+
+    it "suggests example searches on the first visit only" do
+      get root_path
+      expect(response.body).to include("Try:")
+      expect(response.body).to include(root_path(ingredients: "chicken,rice"))
+
+      get root_path, params: { ingredients: "chicken" }
+      expect(response.body).not_to include("Try:")
     end
 
     it "keeps the search in the links to the recipe pages" do
