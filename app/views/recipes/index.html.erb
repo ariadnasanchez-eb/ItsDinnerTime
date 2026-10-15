@@ -1,0 +1,43 @@
+<h1>It's dinner time!</h1>
+<p class="lead">Tell us what you have at home and we'll find recipes you can cook.</p>
+
+<%= form_with url: root_path, method: :get, class: "search", data: { turbo: false } do %>
+  <%# Without JavaScript this is a plain text field (type ingredients separated by commas).
+      The "chips" Stimulus controller turns it into a list of tags. %>
+  <div class="chips-field" data-controller="chips">
+    <ul class="chips" data-chips-target="list"></ul>
+    <input type="text" name="ingredients" value="<%= @ingredients.join(", ") %>"
+           placeholder="Type an ingredient and press Enter"
+           autocomplete="off" autofocus
+           aria-label="Ingredients you have"
+           data-chips-target="input"
+           data-action="keydown->chips#keydown input->chips#input">
+  </div>
+  <button type="submit">Find recipes</button>
+<% end %>
+
+<p class="note">We assume you have salt, black pepper, water and cooking oil.</p>
+
+<% if @results %>
+  <% if @results.empty? %>
+    <p class="empty">No recipes found with these ingredients. Try adding more or different ones.</p>
+  <% else %>
+    <h2><%= pluralize(@results.size, "recipe") %> for you</h2>
+    <ul class="results">
+      <% @results.each do |result| %>
+        <li class="card">
+          <%= link_to recipe_path(result.recipe, ingredients: @ingredients.join(",")) do %>
+            <% if result.recipe.image_url.present? %>
+              <%= image_tag result.recipe.image_url, alt: "", loading: "lazy", referrerpolicy: "no-referrer" %>
+            <% end %>
+            <strong><%= result.recipe.title %></strong>
+          <% end %>
+          <p>You have <%= result.available_count %> of <%= result.total_lines %> ingredients</p>
+          <% if result.missing_lines.any? %>
+            <p class="missing-list">Missing: <%= result.missing_lines.join("; ") %></p>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+<% end %>
