@@ -36,6 +36,13 @@ RSpec.describe RecipeImporter do
     )
   end
 
+  it "stores the original image address instead of the resizing service one" do
+    data.first["image"] = "https://imagesvc.meredithcorp.io/v3/mm/image?url=https%3A%2F%2Fimages.media-allrecipes.com%2Fuserphotos%2F1228850.jpg"
+    described_class.call(data)
+
+    expect(Recipe.find_by!(title: "Golden Sweet Cornbread").image_url).to eq("https://images.media-allrecipes.com/userphotos/1228850.jpg")
+  end
+
   it "stores empty category and author as nil" do
     described_class.call(data)
 
