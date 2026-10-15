@@ -22,3 +22,4 @@ Option 1. A short constant in the code lists the exact staples: `salt`, `black p
 - `1 red bell pepper` and `2 tablespoons sesame oil` still count as missing.
 - The list is visible to the user, so the assumption is never hidden.
 - Editable checkboxes (option 2) are the natural next step and are listed as a future improvement.
+- A line that lists several staples joined by "and" counts too, as long as **every** part is an exact staple: `salt and ground black pepper` is covered, `salt and red bell pepper` is not.
